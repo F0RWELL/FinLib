@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la)",
+      "Bash(node --version)",
+      "Bash(npm --version)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "mcp__Claude_Preview__preview_start",
+      "PowerShell($p = Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique; if \\($p\\) { $p | ForEach-Object { Stop-Process -Id $_ -Force -ErrorAction SilentlyContinue } ; \"killed $p\" } else { \"nothing on 3000\" })",
+      "Bash(npm.cmd run *)",
+      "Bash(node -e ' *)",
+      "Bash(curl -s -X POST http://localhost:3000/api/ai/parse-expense -H \"Content-Type: application/json\" -d '{\"text\":\"взял два капучино и круассан в кофейне за 540\"}')",
+      "Bash(curl -s -X POST http://localhost:3000/api/ai/report -H \"Content-Type: application/json\" -d '{\"summary\":{\"totalIncome\":100000,\"totalExpense\":62000,\"balance\":38000,\"expenseCount\":12,\"incomeCount\":1,\"byCategory\":[{\"category\":\"groceries\",\"amount\":25000,\"percent\":0.4},{\"category\":\"cafe\",\"amount\":15000,\"percent\":0.24}],\"incomeByCategory\":[{\"category\":\"salary\",\"amount\":100000,\"percent\":1}],\"usefulness\":{\"essential\":30000,\"useful\":12000,\"avoidable\":14000,\"regret\":6000,\"potentialSavings\":20000,\"usefulShare\":0.7,\"ratedAmount\":62000},\"periodLabel\":\"Май 2026 г.\"}}')",
+      "Bash(node -e \"try{const u=require\\('undici'\\);console.log\\('undici ProxyAgent:', typeof u.ProxyAgent, '| setGlobalDispatcher:', typeof u.setGlobalDispatcher\\);}catch\\(e\\){console.log\\('ERR', e.message\\)}\")",
+      "Bash(node -e \"const u=require\\('undici'\\); console.log\\(JSON.stringify\\({ProxyAgent: typeof u.ProxyAgent, setGlobalDispatcher: typeof u.setGlobalDispatcher, node: process.version}\\)\\)\")",
+      "Bash(curl -s -X POST \"https://llm.api.cloud.yandex.net/foundationModels/v1/completion\" -H \"Content-Type: application/json\" -H \"Authorization: Api-Key AQVN3hDt-6og947hAuzKz38cEbJZ7T0QyZtQ7IXc\" -H \"x-folder-id: b1gra5inka6t9gsmu271\" -d \"{\\\\\"modelUri\\\\\":\\\\\"gpt://b1gra5inka6t9gsmu271/yandexgpt-lite/latest\\\\\",\\\\\"completionOptions\\\\\":{\\\\\"stream\\\\\":false,\\\\\"temperature\\\\\":0,\\\\\"maxTokens\\\\\":\\\\\"50\\\\\"},\\\\\"messages\\\\\":[{\\\\\"role\\\\\":\\\\\"user\\\\\",\\\\\"text\\\\\":\\\\\"Ответь одним словом: работает?\\\\\"}]}\")",
+      "Bash(npx tsc *)",
+      "PowerShell($ErrorActionPreference='Stop'; Add-Type -AssemblyName System.Speech; $s = New-Object System.Speech.Synthesis.SpeechSynthesizer; $path = \"D:\\\\ХАКАТОН ПРОЕКТ\\\\.test-voice.wav\"; $s.SetOutputToWaveFile\\($path\\); $s.Rate = -2; $s.Speak\\(\"купил кофе за триста пятьдесят рублей\"\\); $s.Dispose\\(\\); \\(Get-Item $path\\).Length)",
+      "PowerShell($b64 = [Convert]::ToBase64String\\([IO.File]::ReadAllBytes\\(\"D:\\\\ХАКАТОН ПРОЕКТ\\\\.test-voice.wav\"\\)\\); $body = @{ audio = $b64; mimeType = \"audio/wav\" } | ConvertTo-Json -Compress; $tmp = \"D:\\\\ХАКАТОН ПРОЕКТ\\\\.test-body.json\"; [IO.File]::WriteAllText\\($tmp, $body\\); $r = Invoke-RestMethod -Uri \"http://localhost:3001/api/ai/transcribe\" -Method Post -ContentType \"application/json\" -InFile $tmp; $r | ConvertTo-Json)",
+      "Bash(npx tailwindcss *)",
+      "Bash(grep -rn \"\\\\.card\" src/app/globals.css)",
+      "Bash(node scripts/supatest.mjs)",
+      "Bash(rm scripts/supatest.mjs)",
+      "Bash(rmdir scripts *)",
+      "Bash(npx next *)",
+      "Bash(git config *)",
+      "Bash(npx vercel *)",
+      "PowerShell(python -c \"import pypdf; print\\('pypdf ok'\\)\" 2>&1)",
+      "PowerShell(python -c \"import fitz; print\\('fitz ok'\\)\" 2>&1)",
+      "PowerShell(python -c \"import pdfplumber; print\\('pdfplumber ok'\\)\" 2>&1)",
+      "Bash(python _dump_pptx.py)",
+      "Bash(python _inspect_table.py)",
+      "Bash(python _fill_deck.py)",
+      "Bash(python _verify.py)",
+      "Bash(python _inspect2.py)",
+      "Bash(python _edit_case.py)",
+      "Bash(python _verify2.py)",
+      "Bash(powershell.exe -Command \"Get-ChildItem 'C:\\\\Users\\\\ilya_\\\\Downloads' | Sort-Object LastWriteTime -Descending | Select-Object -First 40 Name,LastWriteTime\")"
+    ]
+  }
+}
