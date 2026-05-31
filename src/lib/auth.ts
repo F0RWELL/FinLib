@@ -43,9 +43,16 @@ export async function getSessionUser(): Promise<SupabaseUser | null> {
 /** Start (or reuse) an anonymous guest session. */
 export async function signInGuest(): Promise<AuthResult> {
   const sb = getSupabase();
-  // Already signed in (guest or not)? Reuse it.
+  // Reuse only an existing anonymous session. If a registered user was signed
+  // in earlier, "Войти без регистрации" must switch to a clean guest account,
+  // not keep showing the registered account's cloud data.
   const existing = (await sb.auth.getUser()).data.user;
-  if (existing) return { ok: true, user: toAppUser(existing) };
+  if (existing && isAnonymous(existing)) {
+    return { ok: true, user: toAppUser(existing) };
+  }
+  if (existing) {
+    await sb.auth.signOut();
+  }
 
   const { data, error } = await sb.auth.signInAnonymously();
   if (error || !data.user) {

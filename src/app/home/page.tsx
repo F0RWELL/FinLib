@@ -746,49 +746,46 @@ export default function HomePage() {
        </div>
       </div>
 
-      {/* Floating input cluster — centered. On the expense tab the + fans out
-          three ways to add a trace (voice / receipt / keyboard) and turns into
-          a − to collapse them; the toggle slides right as the methods emerge
-          to its left, so all four circles stay centered on screen. */}
+      {/* Floating input cluster — the main + stays centered on both tabs. On
+          expenses, the extra methods open above it without moving it, so
+          the onboarding spotlight can target the same visual center. */}
       <div className="pointer-events-none absolute inset-x-0 bottom-6 z-20 flex items-center justify-center">
         {isExpense ? (
-          <div className="pointer-events-auto flex items-center gap-3">
-            {/* Input methods — emerge to the left of the toggle */}
-            <div
-              className={`-mx-2 flex items-center gap-3 overflow-x-clip px-2 transition-all duration-300 ease-out ${
-                fabOpen ? "max-w-[252px] opacity-100" : "max-w-0 opacity-0"
-              }`}
-            >
-              <FabAction
-                icon={Mic}
-                label="Голосовой ввод"
-                onClick={() => {
-                  setFabOpen(false);
-                  openVoiceSheet();
-                }}
-              />
-              <FabAction
-                icon={Camera}
-                label="Сканировать чек"
-                onClick={() => {
-                  setFabOpen(false);
-                  setCameraSheet(true);
-                }}
-              />
-              <FabAction
-                icon={Keyboard}
-                label="Ввести вручную"
-                onClick={() => {
-                  setFabOpen(false);
-                  setModal("expenseManual");
-                }}
-              />
-            </div>
+          <div className="pointer-events-auto relative h-14 w-14">
+            {/* Input methods — emerge above the toggle without clipping the phone edge */}
+            {fabOpen && (
+              <div className="absolute bottom-[calc(100%+0.75rem)] left-1/2 flex -translate-x-1/2 animate-pop items-center gap-3">
+                <FabAction
+                  icon={Mic}
+                  label="Голосовой ввод"
+                  onClick={() => {
+                    setFabOpen(false);
+                    openVoiceSheet();
+                  }}
+                />
+                <FabAction
+                  icon={Camera}
+                  label="Сканировать чек"
+                  onClick={() => {
+                    setFabOpen(false);
+                    setCameraSheet(true);
+                  }}
+                />
+                <FabAction
+                  icon={Keyboard}
+                  label="Ввести вручную"
+                  onClick={() => {
+                    setFabOpen(false);
+                    setModal("expenseManual");
+                  }}
+                />
+              </div>
+            )}
             {/* Toggle (+ / −) — the + smoothly rotates into a × when open */}
             <button
               ref={expenseFabRef}
               onClick={() => setFabOpen((o) => !o)}
-              className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-gradient-to-b from-brand-500 to-brand-600 text-white shadow-glow transition-all duration-200 ease-out hover:from-brand-400 hover:to-brand-500 active:scale-95 active:shadow-glow-press"
+              className="grid h-14 w-14 place-items-center rounded-full bg-gradient-to-b from-brand-500 to-brand-600 text-white shadow-glow transition-all duration-200 ease-out hover:from-brand-400 hover:to-brand-500 active:scale-95 active:shadow-glow-press"
               aria-label={fabOpen ? "Свернуть способы ввода" : "Добавить расход"}
             >
               <Plus

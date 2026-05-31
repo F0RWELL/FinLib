@@ -9,3 +9,10 @@ build
 next-env.d.ts
 
 .vercel
+
+node_modules
+.next
+.env.local
+.vercel
+.claude
+tsconfig.tsbuildinfo
